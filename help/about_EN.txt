@@ -2,5 +2,5 @@ ArrayVator 2026
 
 Editor and interpreter for the ArrayVator language.
 
-Version: 1.0
+Version: 1.0.3
 Year: 2026

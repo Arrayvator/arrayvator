@@ -693,17 +693,44 @@ class AssignNode(Node):
         #   • имя, которого нет в заголовках
         # Конкретный номер (int), 'end', 'end-N', 'last N' — это
         # ВСЕГДА существующий/расширяемый столбец, НЕ новый.
+        #
+        # ⚠️  ВАЖНО: 'end+N' распознаётся ДО _process_special_index,
+        #     иначе он превратится в число (cols + N) и уйдёт в общую
+        #     ветку _assign_range, где заголовок затирается первым
+        #     значением вектора (баг b[:, end+1]).
         # ------------------------------------------------------------
-        col_processed = (
-            self._process_special_index(col, matrix_obj.cols)
-            if isinstance(col, str) else col
-        )
+        is_end_plus = False
+        end_plus_n = 1
+        if isinstance(col, str):
+            s_raw = col.strip().lower()
+            if s_raw.startswith('end+'):
+                is_end_plus = True
+                try:
+                    end_plus_n = int(s_raw[4:].strip())
+                except ValueError:
+                    end_plus_n = 1
+
+        if is_end_plus:
+            col_processed = matrix_obj.cols + end_plus_n
+        else:
+            col_processed = (
+                self._process_special_index(col, matrix_obj.cols)
+                if isinstance(col, str) else col
+            )
 
         is_explicit_new_col = False
         header_index_for_name = None
         header_name_to_set = None
 
-        if col_processed == 'all' or col == 'all':
+        if is_end_plus:
+            # ЯВНО новый столбец (end+N)
+            is_explicit_new_col = True
+            c_kind = 'single'
+            c_start = matrix_obj.cols + end_plus_n
+            c_end = c_start
+            # header_name_to_set остаётся None
+
+        elif col_processed == 'all' or col == 'all':
             c_kind = 'all'
             c_start = 1
             c_end = matrix_obj.cols
@@ -722,22 +749,8 @@ class AssignNode(Node):
             s = col_processed.strip()
             s_lower = s.lower()
 
-            if s_lower.startswith('end+'):
-                # ЯВНО новый столбец
-                is_explicit_new_col = True
-                try:
-                    n = int(s_lower[4:].strip())
-                except ValueError:
-                    n = 1
-                c_kind = 'single'
-                c_start = matrix_obj.cols + n
-                c_end = c_start
-                # header_name не ставим — end+N без имени
-
-            elif s_lower in ('end',) or s_lower.startswith('end-') or s_lower.startswith('last'):
+            if s_lower in ('end',) or s_lower.startswith('end-') or s_lower.startswith('last'):
                 # Конкретный существующий столбец (или расширение в 1)
-                # (эти случаи уже обработаны _process_special_index, но на
-                # всякий случай оставим fallback)
                 c_kind = 'single'
                 c_start = matrix_obj.cols
                 c_end = c_start

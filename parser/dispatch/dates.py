@@ -8,12 +8,94 @@
       HOUR, MINUTE, SECOND, AMPM, IS_PM,
       ADDHOURS, ADDMINUTES, ADDSECONDS,
       TIMETRUNC, TIME.
+
+ВАЖНО:
+    В лексере не все эти слова распознаются как ключевые токены
+    (например, 'year', 'month', 'hour' приходят как IDENTIFIER).
+    Поэтому в начале dispatch есть fallback: если пришёл IDENTIFIER
+    со значением из списка DATE_TIME_IDENTIFIERS и следующий токен —
+    LPAREN, обрабатываем как соответствующую функцию даты/времени.
+
+    Это безопасно: 'year' и другие уже зарезервированы в
+    syntax/checker.py — их нельзя использовать как имена переменных.
 """
 
 from ._helpers import call_parse
 
 
+# ============================================================
+# FALLBACK: IDENTIFIER → функция даты/времени
+# ============================================================
+# Слова, которые лексер может отдать как IDENTIFIER,
+# но которые должны обрабатываться как функции даты/времени.
+# Порядок важен: более длинные имена — раньше, чтобы 'weekdayname'
+# не распознавался как 'weekday'.
+DATE_TIME_IDENTIFIERS = {
+    'is_valid_time': 'parse_is_valid_time',
+    'weekdayname':   'parse_weekdayname',
+    'monthname':     'parse_monthname',
+    'calendarpro':   'parse_calendarpro',
+    'calendar':      'parse_calendar',
+    'addseconds':    'parse_addseconds',
+    'addminutes':    'parse_addminutes',
+    'addhours':      'parse_addhours',
+    'addyears':      'parse_addyears',
+    'addmonths':     'parse_addmonths',
+    'adddays':       'parse_adddays',
+    'timetrunc':     'parse_timetrunc',
+    'datetrunc':     'parse_datetrunc',
+    'timestamp':     'parse_timestamp',
+    'datediff':      'parse_datediff',
+    'datenow':       'parse_datenow',
+    'timenow':       'parse_timenow',
+    'weekday':       'parse_weekday',
+    'quarter':       'parse_quarter',
+    'minute':        'parse_minute',
+    'second':        'parse_second',
+    'month':         'parse_month',
+    'hour':          'parse_hour',
+    'year':          'parse_year',
+    'day':           'parse_day',
+    'ampm':          'parse_ampm',
+    'is_pm':         'parse_is_pm',
+    'time':          'parse_time',
+    'date':          'parse_date',
+    'age':           'parse_age',
+}
+
+
+def _try_identifier_fallback(self, token_type, value):
+    """
+    Если пришёл IDENTIFIER со значением из DATE_TIME_IDENTIFIERS
+    и следующий токен — LPAREN, обрабатываем как функцию даты/времени.
+
+    Возвращает результат parse_* или None, если это не наш случай.
+    """
+    if token_type != 'IDENTIFIER':
+        return None
+
+    name = str(value).lower().strip()
+    parse_func = DATE_TIME_IDENTIFIERS.get(name)
+    if parse_func is None:
+        return None
+
+    # Проверяем, что следующий токен — LPAREN
+    next_token = self.peek(1) if hasattr(self, 'peek') else None
+    if next_token is None or next_token[0] != 'LPAREN':
+        return None
+
+    self.pos += 1
+    return call_parse(self, parse_func)
+
+
 def dispatch(self, token_type, token, value):
+    # ============================================================
+    # FALLBACK: IDENTIFIER → функция даты/времени
+    # ============================================================
+    result = _try_identifier_fallback(self, token_type, value)
+    if result is not None:
+        return result
+
     # ============================================================
     # КАЛЕНДАРЬ
     # ============================================================

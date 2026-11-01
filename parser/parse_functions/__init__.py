@@ -57,9 +57,19 @@ from .txt import parse_txt
 from .parquet import parse_parquet
 from .sqlite import parse_sqlite
 from .logging_nodes import parse_logtofile, parse_logoff
+
+# ============================================================
+# ВВОД / ВЫВОД
+# ============================================================
 from .input_show import parse_inputshow, parse_inputshowform
 from .input_list_show import parse_inputlistshow
-from .inputinmatrix import parse_inputinmatrix        # ← НОВОЕ
+from .inputinmatrix import parse_inputinmatrix
+
+# Консольный ввод — берём готовый parse_input из operators/input_stmt.
+# Это тот же InputNode, что и раньше, но теперь он доступен через
+# parser.parse_functions.parse_input (его ищет call_parse).
+from operators.input_stmt import parse_input
+
 from .printshow import parse_printshow
 from .tomatrix import (
     parse_to_matrix,
@@ -173,12 +183,12 @@ __all__ = [
     'parse_case',
     'parse_deduplicate',
     'parse_datediff',
-    'parse_age',                                  # ← НОВОЕ
+    'parse_age',
     'parse_date',
     'parse_datenow',
     'parse_timenow',
     'parse_timestamp',
-    # ДАТЫ — новые
+    # ДАТЫ
     'parse_year',
     'parse_month',
     'parse_day',
@@ -190,7 +200,7 @@ __all__ = [
     'parse_addmonths',
     'parse_addyears',
     'parse_datetrunc',
-    # ВРЕМЯ — новые
+    # ВРЕМЯ
     'parse_hour',
     'parse_minute',
     'parse_second',
@@ -212,11 +222,15 @@ __all__ = [
     'parse_sqlite',
     'parse_logtofile',
     'parse_logoff',
+    # ВВОД
+    'parse_input',
     'parse_inputshow',
     'parse_inputshowform',
     'parse_inputlistshow',
-    'parse_inputinmatrix',                            # ← НОВОЕ
+    'parse_inputinmatrix',
+    # ВЫВОД
     'parse_printshow',
+    # КОНВЕРТАЦИЯ
     'parse_to_matrix',
     'parse_convert_bigdata_to_matrix',
     'parse_convert_matrix_to_bigdata',
