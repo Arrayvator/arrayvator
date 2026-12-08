@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArrayVator — Tabular Data Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ArrayVator</div>
+        <div class="lang-switch">
+            <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+            <button id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 data-key="hero-title">Powerful tabular data analysis, simplified.</h1>
+            <p data-key="hero-subtitle">
+                ArrayVator is a simple alternative to pandas and VBA. Process tables, filter data, and build reports with intuitive syntax.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/Arrayvator/arrayvator/releases/latest" class="btn primary" data-key="btn-download">
+                    Download Latest Release
+                </a>
+                <a href="https://arrayvator.github.io/daxytab/" class="btn secondary" data-key="btn-online">
+                    Try Online
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2 data-key="features-title">Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3 data-key="feat1-title">Tabular Operations</h3>
+                    <p data-key="feat1-desc">Intuitive syntax for filtering, transforming, and analyzing tabular data.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 data-key="feat2-title">Built-in Analytics</h3>
+                    <p data-key="feat2-desc">Sum, avg, median, pivot, and window functions out of the box.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 data-key="feat3-title">File I/O</h3>
+                    <p data-key="feat3-desc">Read and write CSV, Excel, Parquet, SQLite, and TXT files.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 data-key="feat4-title">Reports & Charts</h3>
+                    <p data-key="feat4-desc">Generate visual reports and export to PDF directly from code.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- НОВЫЙ РАЗДЕЛ -->
+        <section class="why-arrayvator">
+            <h2 data-key="why-title">Why ArrayVator?</h2>
+            <p data-key="why-desc">
+                ArrayVator is a simple and fast alternative to pandas and VBA. It’s designed for those who work with tables every day and want to focus on results, not boilerplate code.
+            </p>
+            
+            <div class="code-example">
+                <h3 data-key="example-title">Example: Filtering Data</h3>
+                <pre><code>result = filterif(m[:, "Age"] > 30 and m[:, "City"] == "Moscow")</code></pre>
+                <p data-key="example-desc">One line instead of dozens of lines in pandas or VBA.</p>
+            </div>
+        </section>
+
+        <!-- НОВЫЙ РАЗДЕЛ С ОНЛАЙН-ВЕРСИЕЙ -->
+        <section class="online-try">
+            <h2 data-key="online-title">Try ArrayVator Online</h2>
+            <p data-key="online-desc">
+                Play with ArrayVator code directly in your browser. The web version works on any OS — Windows, macOS, Linux, or even on a tablet. All you need is a browser.
+            </p>
+            <a href="https://arrayvator.github.io/daxytab/" class="btn primary" data-key="btn-try-online">
+                Open Online Editor
+            </a>
+        </section>
+
+        <section class="release-info">
+            <h2 data-key="release-title">Latest Release</h2>
+            <p data-key="release-desc">
+                Check out the newest version with all the latest features and bug fixes.
+            </p>
+            <a href="https://github.com/Arrayvator/arrayvator/releases" class="btn primary" data-key="btn-all-releases">
+                All Releases
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ArrayVator. <span data-key="footer-rights">All rights reserved.</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
